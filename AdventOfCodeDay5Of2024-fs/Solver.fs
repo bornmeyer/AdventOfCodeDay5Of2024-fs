@@ -10,13 +10,6 @@ let transformRules (rules:string list) =
         |> List.map(fun x -> (x[0] |> int, x[1] |> int))
     (Map.empty, convertedRules) ||> List.fold(fun acc (key, value) -> acc |> add key value)
 
-let tranformRulesInvert (rules:string list) =
-    let convertedRules = 
-        rules 
-        |> List.map(fun x -> x.Split("|"))
-        |> List.map(fun x -> (x[1] |> int, x[0] |> int))
-    (Map.empty, convertedRules) ||> List.fold(fun acc (key, value) -> acc |> add key value)
-
 type Page = 
     | Valid of int * int list
     | Invalid of int * int list
